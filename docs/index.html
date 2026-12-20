@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Devil&#8217;s Bible, Under a Microscope · Codex Gigas Forensic Lab</title>
+  <meta name="description" content="An interactive computational-paleography essay testing the legends of the 13th-century Codex Gigas across all 629 digitized canvases locally on an Apple M4 at £0 API cost.">
+  <meta name="theme-color" content="#0E0D0B">
+  <link rel="canonical" href="https://ai-character-lab.github.io/codex-gigas-lab/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0D0B'/%3E%3Crect x='8' y='8' width='16' height='16' rx='2' fill='%23B23028'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Codex Gigas Forensic Lab">
+  <meta property="og:title" content="The Devil&#8217;s Bible, Under a Microscope · Codex Gigas Forensic Lab">
+  <meta property="og:description" content="An interactive computational-paleography essay testing the legends of the 13th-century Codex Gigas across all 629 digitized canvases locally on an Apple M4 at £0 API cost.">
+  <meta property="og:url" content="https://ai-character-lab.github.io/codex-gigas-lab/">
+  <meta property="og:image" content="https://ai-character-lab.github.io/codex-gigas-lab/assets/og_preview_1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/inter-tight-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="codex-gigas.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to essay</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand-pill" href="https://github.com/ai-character-lab/codex-gigas-lab" target="_blank" rel="noopener">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Codex Gigas Lab</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-lab">ai-character-lab</span>
+      </a>
+      <nav class="chapter-nav" aria-label="Chapters">
+        <a href="#spine">Spine</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#lineup">Lineup</a>
+        <a href="#htr">Latin HTR</a>
+        <a href="#traps">AI Traps</a>
+      </nav>
+    </div>
+    <div class="scroll-rail" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: Museum Darkroom -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Applied AI Research · National Library of Sweden MS A 148</p>
+          <h1>The Devil&#8217;s Bible, <em>under a microscope.</em></h1>
+          <p class="hero-lead">
+            Legend says one condemned monk wrote the 75&#160;kg <em>Codex Gigas</em> overnight with Lucifer&#8217;s help. We ran local computer vision and medieval Latin HTR across all <strong>629 digitized pages</strong> on a Mac mini to see what actually holds up—and caught three places where AI tried to fool us.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-light" href="#spine">Explore the 621 folios</a>
+            <a class="btn-ghost" href="#traps">Skip to the AI traps</a>
+          </div>
+          <dl class="hero-stats" aria-label="Study metrics">
+            <div><dt>Canvases</dt><dd>629<span>/629</span></dd></div>
+            <div><dt>Writing Campaigns</dt><dd>4<span>~5&#176; shifts</span></dd></div>
+            <div><dt>Honest Scribe AUC</dt><dd>0.853<span>5-fold CV</span></dd></div>
+            <div><dt>API Spend</dt><dd>&#163;0<span>local M4</span></dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-plates" aria-label="Facing pages f. 289v Heavenly City and f. 290r Portrait of the Devil">
+          <div class="plate-pair">
+            <div class="plate-frame">
+              <img src="assets/plate_289v_heavenly_city.webp" alt="Codex Gigas folio 289v showing the illuminated Heavenly City of Jerusalem" width="640" height="999" loading="eager">
+              <span class="plate-tag">f. 289v · Heavenly City</span>
+            </div>
+            <div class="plate-frame plate-frame--devil">
+              <img src="assets/plate_290r_devil.webp" alt="Codex Gigas folio 290r showing the full-page portrait of the Devil" width="640" height="999" loading="eager">
+              <span class="plate-tag">f. 290r · The Devil</span>
+            </div>
+          </div>
+          <figcaption>The famous facing spread at the hinge of the manuscript (<em>L*</em> = 46.7&#160;&amp;&#160;48.2). CC&#160;BY&#160;4.0, National Library of Sweden / Library of Congress.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: True-Color 621-Folio Spine -->
+    <section class="chapter chapter--vellum" id="spine">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="ch-num">01 · Physical Forensics</span>
+          <h2>The myth of the sun-faded Devil.</h2>
+          <p class="ch-thesis">Popular guides claim the Devil spread darkened because visitors left the book open to that page. Measure every leaf in CIELAB lightness and a very different picture jumps out.</p>
+        </div>
+
+        <div class="widget-card widget-card--light">
+          <div class="widget-bar">
+            <div>
+              <h3 class="widget-title">621-Folio True-Color Parchment Spine</h3>
+              <p class="widget-sub">Each vertical strip renders the measured median parchment colour of that exact folio (ink &amp; pigments masked out). Drag, hover, or tap any landmark.</p>
+            </div>
+            <div class="chip-row" id="spinePresets" role="group" aria-label="Jump to landmark folio">
+              <button type="button" data-folio="1.5">f. 1v Alphabets</button>
+              <button type="button" data-folio="287.5">f. 287v Penitential</button>
+              <button type="button" data-folio="289.5">f. 289v H. City</button>
+              <button type="button" data-folio="290.0" class="is-active">f. 290r Devil</button>
+              <button type="button" data-folio="290.5">f. 290v Exorcisms</button>
+            </div>
+          </div>
+
+          <div class="spine-stage" id="spineStage" role="slider" aria-label="Scrub through all 621 folios of Codex Gigas" aria-valuemin="1" aria-valuemax="621" aria-valuenow="576" tabindex="0">
+            <canvas id="spineCanvas" height="150"></canvas>
+            <div class="spine-marker" id="spineMarker" aria-hidden="true"></div>
+          </div>
+          <div class="spine-axis" aria-hidden="true">
+            <span style="left:0%;transform:translateX(0)">f. 1v</span>
+            <span style="left:37.8%">f. 118 · Josephus</span>
+            <span style="left:64.4%">f. 201 · Isidore</span>
+            <span style="left:81.1%">f. 253 · NT</span>
+            <span style="left:92.9%;color:#B23028;font-weight:700">290r</span>
+            <span style="left:100%;transform:translateX(-100%)">312v</span>
+          </div>
+
+          <div class="spine-readout" id="spineReadout">
+            <div class="swatch" id="roSwatch"></div>
+            <div class="ro-main">
+              <strong id="roLabel">f. 290r</strong>
+              <span id="roSection">Portrait of the Devil</span>
+            </div>
+            <div class="ro-metrics">
+              <div><small>Lightness L*</small><strong id="roL">48.2</strong></div>
+              <div><small>Darkening</small><strong id="roZ">+4.72 sd</strong></div>
+              <div><small>Style Anomaly</small><strong id="roAnom">—</strong></div>
+              <div><small>Source Scan</small><a id="roLink" href="https://www.loc.gov/resource/gdcwdl.wdl_03042/?sp=577" target="_blank" rel="noopener noreferrer">Open LoC &#8599;</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hinge-strip" aria-label="Evidence plates from the darkened f. 286v to 291v hinge">
+          <figure>
+            <img src="assets/plate_1v_alphabets.webp" alt="Folio 1v Hebrew, Greek, Cyrillic, and Glagolitic alphabets" loading="lazy">
+            <figcaption><strong>f. 1v</strong> · +4.91 sd<span>Opening alphabets</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/plate_287v_penitential.webp" alt="Folio 287v Penitential written on dark brown-stained columns" loading="lazy">
+            <figcaption><strong>f. 287v</strong> · +5.11 sd<span>#1 darkest · stained text</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/plate_289v_heavenly_city.webp" alt="Folio 289v Heavenly City" loading="lazy">
+            <figcaption><strong>f. 289v</strong> · +5.11 sd<span>Heavenly City</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/plate_290v_exorcisms.webp" alt="Folio 290v Exorcisms on dark brown-stained parchment columns" loading="lazy">
+            <figcaption><strong>f. 290v</strong> · +4.72 sd<span>Exorcisms behind Devil</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="editorial-cols">
+          <p>The Devil isn&#8217;t an isolated dark island. The <strong>entire 11-folio hinge from f.&#160;286v through f.&#160;291v</strong>—covering the Confession of Sins, the Heavenly City, Satan, and the Exorcisms—drops more than 4.2 standard deviations darker than the rest of the manuscript.</p>
+          <p>Open those neighbouring pages and the reason is visual, not accidental: the scribe deliberately wrote the Penitential and Exorcisms on <strong>dark brown-stained vertical columns</strong>, framing the Devil spread like a theatrical chapter break. Display light may have aged the spread further, but the darkness was built in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Four Writing Campaigns -->
+    <section class="chapter chapter--paper" id="campaigns">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="ch-num">02 · Calligraphic Metrology</span>
+          <h2>Four writing campaigns hidden in the ink.</h2>
+          <p class="ch-thesis">The monk&#8217;s handwriting looks eerily steady to the naked eye—until you plot the microscopic tilt of his quill across all 572 clean paired folios.</p>
+        </div>
+
+        <div class="widget-card widget-card--light">
+          <div class="widget-bar">
+            <div>
+              <h3 class="widget-title">Nib-Slant &amp; Binding-Curvature Explorer</h3>
+              <p class="widget-sub" id="curvDesc">Both text columns (blue &amp; red) jump ~5&#176; in lockstep right at major book boundaries—not a smooth aging curve or a curved book shadow.</p>
+            </div>
+            <div class="seg-control" id="curvTabs" role="tablist" aria-label="Explorer view">
+              <button type="button" role="tab" aria-selected="true" data-mode="columns" class="is-active">Left vs. Right Col</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="campaigns">4 Campaigns</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="asym">Curvature Check</button>
+            </div>
+          </div>
+
+          <div class="svg-wrap" id="curvSvgWrap"></div>
+          <div class="chart-tooltip" id="curvTip" hidden></div>
+
+          <div class="kpi-strip">
+            <div><small>Left-Col Drift</small><strong>&#961; = +0.402</strong><span>p = 5.1 &#215; 10&#8315;&#178;&#179;</span></div>
+            <div><small>Right-Col Drift</small><strong>&#961; = +0.491</strong><span>p = 4.4 &#215; 10&#8315;&#179;&#8310;</span></div>
+            <div><small>R &#8722; L Asymmetry</small><strong>&#961; = &#8722;0.048</strong><span>p = 0.257 (flat)</span></div>
+            <div><small>Skew-Adjusted Slant</small><strong>&#961; = +0.276</strong><span>p = 3.8 &#215; 10&#8315;&#185;&#185;</span></div>
+          </div>
+        </div>
+
+        <div class="editorial-cols">
+          <p>First we tried to disprove ourselves. A 22&#160;cm-thick book curves differently at page 10 than at page 155—could that bend the slant? Testing intra-page asymmetry (<code>right&#160;&#8722;&#160;left</code>) killed that hypothesis: the two columns stay locked together (<code>p = 0.257</code>), while baseline wobble turned out to stay significant only weakly after skew control (<code>&#961; = +0.241</code>).</p>
+          <p>What remains is cooler than linear aging: <strong>discrete ~5&#176; step shifts pinned to book openings</strong>. Old Testament sits around <code>81.5&#8211;86&#176;</code>; Josephus, Isidore, and Medical jump upright to <code>87&#8211;90&#176;</code>; the New Testament drops back to <code>82.5&#8211;84.5&#176;</code>; Cosmas and the Calendar snap upright again at <code>88&#8211;89.5&#176;</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Blind Scribe Lineup -->
+    <section class="chapter chapter--dark" id="lineup">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--dark">
+          <span class="ch-num">03 · One-Scribe Calibration</span>
+          <h2>The blind lineup—and how AI tried to cheat.</h2>
+          <p class="ch-thesis">Saying &#8220;we found no outliers&#8221; means nothing unless your detector can actually spot a different 12th- or 13th-century monk. So we pitted Herman against three peer Bibles from <em>e-codices</em>.</p>
+        </div>
+
+        <div class="widget-card widget-card--dark">
+          <div class="widget-bar">
+            <div>
+              <h3 class="widget-title">What DINOv2 Actually Sees (Toggle the Pipeline)</h3>
+              <p class="widget-sub" id="lineupExplain">Honest Mode 3 strips parchment colour, studio lighting, red rubrics, and font zoom—forcing the vision model to judge pure letterform shapes.</p>
+            </div>
+            <div class="seg-control seg-control--dark" id="lineupTabs" role="tablist" aria-label="Image preprocessing mode">
+              <button type="button" role="tab" aria-selected="false" data-mode="rgb">Raw RGB (0.929)</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="broken_bin" class="tab-warn">Broken Binary (0.993*)</button>
+              <button type="button" role="tab" aria-selected="true" data-mode="norm_gray" class="is-active">Honest Gray (0.853)</button>
+            </div>
+          </div>
+
+          <div class="lineup-grid" id="lineupGrid">
+            <figure class="lineup-card is-herman">
+              <img data-scribe="herman" src="assets/lineup_herman_norm_gray.webp" alt="Codex Gigas folio 145r Herman body hand crop" width="320" height="320">
+              <figcaption><strong>Codex Gigas</strong><span>f. 145r · Reference hand</span></figcaption>
+            </figure>
+            <figure class="lineup-card">
+              <img data-scribe="engelberg" src="assets/lineup_engelberg_norm_gray.webp" alt="Engelberg Cod. 3 Richene 12th-century Latin Bible crop" width="320" height="320">
+              <figcaption><strong>Engelberg Cod. 3</strong><span>Richene, 12th c. · AUC <em data-auc="engelberg_bke0003">0.823</em></span></figcaption>
+            </figure>
+            <figure class="lineup-card">
+              <img data-scribe="stgallen" src="assets/lineup_stgallen_norm_gray.webp" alt="St. Gallen Cod. Sang. 76 12th-century Latin Bible crop" width="320" height="320">
+              <figcaption><strong>St. Gallen 76</strong><span>Benedictine, 12th c. · AUC <em data-auc="stgallen_csg0076">0.848</em></span></figcaption>
+            </figure>
+            <figure class="lineup-card">
+              <img data-scribe="bodmer" src="assets/lineup_bodmer_norm_gray.webp" alt="Cod. Bodmer 28 13th-century Gothic Latin Bible crop" width="320" height="320">
+              <figcaption><strong>Cod. Bodmer 28</strong><span>Gothic, 13th c. · AUC <em data-auc="bodmer_28">0.888</em></span></figcaption>
+            </figure>
+          </div>
+
+          <div class="cal-duo">
+            <div class="cal-box">
+              <h4>Mode 3 Distance Distribution (594 CG Folios vs. 30 Peers)</h4>
+              <div id="histSvgWrap" class="svg-wrap"></div>
+            </div>
+            <div class="cal-box">
+              <h4>5-Fold CV ROC Curve (Honest Full-Bleed Grayscale)</h4>
+              <div id="rocSvgWrap" class="svg-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outliers-box">
+          <div class="outliers-head">
+            <h3>What actually sat in the extreme outlier tail?</h3>
+            <p>Every top-scoring folio turned out to be a giant illuminated opening initial or display title—zero ordinary body-text pages crossed +1.0&#160;sd in the clean 230-folio subset.</p>
+          </div>
+          <div class="outliers-grid">
+            <figure><img src="assets/outlier_254r_initial.webp" alt="Illuminated initial on folio 254r" loading="lazy"><figcaption><strong>f. 254r</strong><span>#1 Mode 3 outlier · Illuminated spiral</span></figcaption></figure>
+            <figure><img src="assets/outlier_258v_initial.webp" alt="Illuminated initial on folio 258v" loading="lazy"><figcaption><strong>f. 258v</strong><span>#2 Mode 3 outlier · Foliage initial</span></figcaption></figure>
+            <figure><img src="assets/outlier_65r_initial.webp" alt="Illuminated initial on folio 65r" loading="lazy"><figcaption><strong>f. 65r</strong><span>#3 Mode 3 outlier · Display rubric</span></figcaption></figure>
+            <figure><img src="assets/outlier_91v_incipit.webp" alt="Display incipit on folio 91v" loading="lazy"><figcaption><strong>f. 91v</strong><span>+0.95 sd max pure-text · Incipit header</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Local Medieval Latin HTR -->
+    <section class="chapter chapter--vellum" id="htr">
+      <div class="wrap">
+        <div class="chapter-head">
+          <span class="ch-num">04 · Local Medieval Latin HTR</span>
+          <h2>Teaching a Mac mini to read Matthew 14.</h2>
+          <p class="ch-thesis">Switching from a blurry 3-line pile-up to a single ruled line—without changing the AI model—turned gibberish into alignable 13th-century Latin.</p>
+        </div>
+
+        <div class="widget-card widget-card--light">
+          <div class="widget-bar">
+            <div>
+              <h3 class="widget-title" id="htrTitle">Single-line crop unlocks 13th-century Latin</h3>
+              <p class="widget-sub">Native 12.3&#160;MP scan of folio 256r (Matthew 14:6&#8211;14, run locally via TrOCR on Apple M4 MPS).</p>
+            </div>
+            <div class="seg-control" id="htrTabs" role="tablist" aria-label="HTR pipeline step">
+              <button type="button" role="tab" aria-selected="false" data-step="0">1. 3-Line Trap</button>
+              <button type="button" role="tab" aria-selected="true" data-step="1" class="is-active">2. Single Line</button>
+              <button type="button" role="tab" aria-selected="false" data-step="2">3. 4-Gram Lock</button>
+            </div>
+          </div>
+
+          <div class="htr-stage">
+            <div class="htr-img-frame">
+              <img id="htrImg" src="assets/htr_256r_1line.webp" alt="Single cropped manuscript line from Codex Gigas folio 256r">
+            </div>
+            <div class="htr-output-box">
+              <div class="htr-meta">
+                <span class="htr-badge" id="htrBadge">Attempt 2 · Fixed</span>
+                <span>Confidence <strong id="htrConf">0.66</strong></span>
+                <span>Vulgate Sim <strong id="htrSim">76.9%</strong></span>
+              </div>
+              <p class="htr-quote" id="htrQuote">stratalis heidos saltaui fila&#771; heidatio is iuuenio. &amp; placue hierudo &#183; Vnde qui iurento p&#771;dictis est tradare &#183; ... futurba&#771; multa&#771; &amp; misert&#42864; eis</p>
+              <p class="htr-explain" id="htrExplain"></p>
+            </div>
+          </div>
+
+          <div class="verse-table-wrap">
+            <table class="verse-table">
+              <thead><tr><th>Folio</th><th>Section</th><th>Matched Passage</th><th>Similarity</th></tr></thead>
+              <tbody id="verseRows"></tbody>
+            </table>
+          </div>
+          <p class="honest-note"><strong>Honest limit:</strong> On the 12-folio pilot, <em>Vetus Latina</em> Acts &amp; Revelation diverged cleanly from the Vulgate (<code>+15.6 pts, p = 0.018</code>). Across all 66 targeted folios, however, off-the-shelf <code>trocr-medieval-latin-caroline</code> (trained on Carolingian <em>grammar</em> books) hallucinated grammar terms on ornate lines—washing out the group test (<code>p = 0.930</code>). Unlocking book-scale textual forensics needs a 25-line fine-tune on Herman&#8217;s actual hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 3 Times AI Tried to Lie -->
+    <section class="chapter chapter--dark" id="traps">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--dark">
+          <span class="ch-num">05 · Applied AI Discipline</span>
+          <h2>Three times AI tried to lie to us.</h2>
+          <p class="ch-thesis">Most impressive-looking AI charts hide silent shortcuts. Catching these three bugs mattered more than any headline number.</p>
+        </div>
+
+        <div class="traps-grid">
+          <article class="trap-card">
+            <span class="trap-num">Trap 01 · Lighting Confounder</span>
+            <h3>Recto vs. verso pretended to be two scribes.</h3>
+            <div class="trap-delta"><span>0.538</span><span class="arrow">&#8594;</span><span class="good">0.003</span></div>
+            <p>More than half the correlation on DINOv2&#8217;s first axis came from left-vs-right page lighting and hair/flesh parchment side. Ridge residualization wiped it to zero before clustering.</p>
+          </article>
+          <article class="trap-card">
+            <span class="trap-num">Trap 02 · Preprocessing Shortcut</span>
+            <h3>&#8220;AUC 0.993&#8221; cheated on sepia dropout &amp; borders.</h3>
+            <div class="trap-delta"><span>0.993*</span><span class="arrow">&#8594;</span><span class="good">0.853</span></div>
+            <p>Brittle Sauvola binarization erased delicate Herman strokes while framing Engelberg in white. Only visual inspection caught it. Full-bleed normalized grayscale restored an honest score.</p>
+          </article>
+          <article class="trap-card">
+            <span class="trap-num">Trap 03 · Domain Prior</span>
+            <h3>Grammar-trained HTR hallucinated grammar.</h3>
+            <div class="trap-delta"><span>p=0.018</span><span class="arrow">&#8594;</span><span class="warn">p=0.930</span></div>
+            <p>Single-line crops locked onto real verses—yet scaling to 66 ornate folios exposed the checkpoint&#8217;s Carolingian grammar prior. We reported the washout instead of cherry-picking the pilot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">&copy; 2026 ai-character-lab · MIT License</p>
+        <p class="footer-meta">Apple M4 (16&#160;GB) · Python&#160;3.13 · DINOv2-small (MPS) · OpenCV · TrOCR · Zero paid APIs · Code &amp; citation: <a href="https://github.com/ai-character-lab/codex-gigas-lab" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/ai-character-lab/codex-gigas-lab/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
+        <p class="footer-attr">Original text, analysis, charts, and code &copy; 2026 ai-character-lab (MIT). <em>Codex Gigas</em> imagery <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&#160;BY&#160;4.0</a>: National Library of Sweden (MS&#160;A&#160;148) via Library of Congress WDL IIIF. Control Bible crops <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC&#160;BY-NC&#160;4.0</a> (non-commercial research use) via e-codices: <a href="https://www.e-codices.unifr.ch/en/list/one/bke/0003" target="_blank" rel="noopener">Engelberg Cod.&#160;3</a>, <a href="https://www.e-codices.unifr.ch/en/list/one/csg/0076" target="_blank" rel="noopener">St.&#160;Gallen Cod.&#160;Sang.&#160;76</a>, and <a href="https://www.e-codices.unifr.ch/en/list/one/fmb/cb-0028" target="_blank" rel="noopener">Cod.&#160;Bodmer&#160;28</a>.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn-light" href="https://github.com/ai-character-lab/codex-gigas-lab" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn-ghost" href="https://github.com/ai-character-lab/codex-gigas-lab/blob/main/README.md" target="_blank" rel="noopener">Methodology README</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="codex-gigas.js" defer></script>
+</body>
+</html>

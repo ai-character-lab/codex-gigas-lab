@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data export in research, please cite it using the metadata below."
+title: "Codex Gigas Forensic Lab"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+authors:
+  - name: "ai-character-lab"
+repository-code: "https://github.com/ai-character-lab/codex-gigas-lab"
+url: "https://ai-character-lab.github.io/codex-gigas-lab/"
+abstract: "Local-first computational paleography and medieval Latin HTR audit across all 629 digitized canvases of the 13th-century Codex Gigas (MS A 148), run on Apple Silicon M4 at zero API cost, including binding-curvature stress testing, three-mode external scribe calibration, and explicit documentation of three failure modes caught during validation."
+keywords:
+  - computational paleography
+  - digital humanities
+  - codex gigas
+  - iiif
+  - dinov2
+  - trocr
+  - medieval latin
+  - reproducible research
