@@ -27,48 +27,6 @@
       console.error("Failed to load codex_showcase.json", err);
     });
 
-            updateUI();
-          });
-          chapWrap.appendChild(btn);
-          return { btn, time: Number(ch.time || 0) };
-        });
-
-        const updateUI = () => {
-          const cur = audio.currentTime || 0;
-          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(cfg.durationSec || 0);
-          timeEl.textContent = `${fmt(cur)} / ${dur > 0 ? fmt(dur) : (cfg.durationLabel || "0:00")}`;
-          if (dur > 0) seek.value = String(Math.min(100, (cur / dur) * 100));
-          playBtn.textContent = audio.paused ? "\u25B6" : "\u275A\u275A";
-          playBtn.setAttribute("aria-label", audio.paused ? "Play essay audio" : "Pause essay audio");
-          let activeIdx = -1;
-          for (let i = 0; i < chapBtns.length; i++) {
-            if (cur >= chapBtns[i].time - 0.1) activeIdx = i;
-          }
-          chapBtns.forEach((c, idx) => c.btn.classList.toggle("is-active", idx === activeIdx));
-        };
-
-        playBtn.addEventListener("click", () => {
-          if (audio.paused) audio.play().catch(() => {});
-          else audio.pause();
-        });
-        seek.addEventListener("input", () => {
-          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(cfg.durationSec || 0);
-          if (dur > 0) audio.currentTime = (Number(seek.value) / 100) * dur;
-          updateUI();
-        });
-        speedBtn.addEventListener("click", () => {
-          speedIdx = (speedIdx + 1) % speeds.length;
-          audio.playbackRate = speeds[speedIdx];
-          speedBtn.textContent = `${speeds[speedIdx]}\u00D7`;
-        });
-        ["timeupdate", "loadedmetadata", "play", "pause", "ended"].forEach((ev) => audio.addEventListener(ev, updateUI));
-        card.hidden = false;
-      })
-      .catch(() => {
-        // Silently stay hidden when no voiceover track has been published yet
-      });
-  }
-
   /* ── 1. True-Color 621-Folio Spine Scrubber ── */
   function initSpine(spine) {
     const canvas = document.getElementById("spineCanvas");
